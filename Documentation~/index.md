@@ -4,11 +4,10 @@
 team and proximity channels, lobby voice for your own home lobbies, positional audio, per-player volume and mute,
 blocks and reports, on Quest (Android arm64). During the pilot the Windows x64 library is for the Editor only.
 
-> **Status 0.2.0 (pilot):** the tarball ships `libsvvoice.so` for Quest and an **Editor-only** `svvoice.dll` so you
+> **Status 0.2.0 (pilot):** the package ships `libsvvoice.so` for Quest and an **Editor-only** `svvoice.dll` so you
 > can use Play Mode on Windows; it is a development build, not a production Windows release (no MSVC build,
 > signing or hardening yet), so don't ship a PC player with it. The `audioplugin_svvoice` mixer effect is not
-> included yet, so the echo reference uses the automatic `AudioListener` tap (section 6). The package
-> manifest that comes with the tarball says exactly what was built, from which commit and with which toolchain.
+> included yet, so the echo reference uses the automatic `AudioListener` tap (section 6).
 
 ## 1. Requirements
 
@@ -23,25 +22,25 @@ blocks and reports, on Quest (Android arm64). During the pilot the Windows x64 l
 
 ## 2. Install (pilot)
 
-During the pilot you get one file from SplatterVault, `com.splattervault.sdk.voice-0.2.0.tgz`, plus a `.sha256`
-and a `.manifest.json`. Keep the tarball inside your project so every developer and build machine uses the same
-binary:
+In Unity, open **Window > Package Manager**, choose **+ > Add package from git URL** and enter:
 
-1. Check the tarball's SHA-256 against the `.sha256` file.
-2. Copy it into your project's `Packages/` folder, next to `manifest.json`, and commit it (or keep it in a tools
-   folder of your repository and adjust the relative path below).
-3. Add it to `Packages/manifest.json`. A `file:` path is relative to the `Packages/` folder:
+```
+https://github.com/splattervault/unity-sdk-voice.git#v0.2.0
+```
+
+Or add it to `Packages/manifest.json` yourself:
 
 ```json
 {
   "dependencies": {
-    "com.splattervault.sdk.voice": "file:com.splattervault.sdk.voice-0.2.0.tgz"
+    "com.splattervault.sdk.voice": "https://github.com/splattervault/unity-sdk-voice.git#v0.2.0"
   }
 }
 ```
 
-Unity resolves `com.unity.nuget.newtonsoft-json` and the built-in modules by itself. To update, replace the
-tarball, change the version in the path, and restart the Editor (a loaded native plug-in can't be replaced).
+The repository holds the built release, native libraries included, and the tag pins the exact build. Unity
+resolves `com.unity.nuget.newtonsoft-json` and the built-in modules by itself. To update, change the tag to the new
+version and restart the Editor (a loaded native plug-in can't be replaced).
 
 The voice package has no dependency on the `com.splattervault.sdk` core package. If your game also uses that SDK
 for sessions and credits, it's a separate install and they don't need to match versions.
