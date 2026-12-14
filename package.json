@@ -1,0 +1,37 @@
+{
+  "name": "com.splattervault.sdk.voice",
+  "version": "0.2.0",
+  "displayName": "SplatterVault Voice",
+  "description": "In-house voice chat for SplatterVault games: push-to-talk, session, team and lobby channels, positional audio, per-player volume and mute, blocks and reports. Quest (Android arm64), with an Editor-only Windows x64 library during the pilot. Install with a file: reference to the release tarball (see Documentation~/index.md).",
+  "unity": "2021.3",
+  "keywords": [
+    "splattervault",
+    "voice",
+    "voip",
+    "voice chat",
+    "push to talk",
+    "quest",
+    "vr"
+  ],
+  "author": {
+    "name": "SplatterVault",
+    "email": "support@splattervault.com",
+    "url": "https://splattervault.com"
+  },
+  "license": "SEE LICENSE IN LICENSE.md",
+  "dependencies": {
+    "com.unity.nuget.newtonsoft-json": "3.2.1",
+    "com.unity.modules.audio": "1.0.0",
+    "com.unity.modules.imgui": "1.0.0",
+    "com.unity.modules.unitywebrequest": "1.0.0",
+    "com.unity.modules.androidjni": "1.0.0",
+    "com.unity.modules.xr": "1.0.0"
+  },
+  "samples": [
+    {
+      "displayName": "Quickstart",
+      "description": "Connect with a lobby voice grant from your backend, switch to the match's grant (proximity and team channels) and back to a new lobby grant, push-to-talk on a key or XR controller button, and a minimal mute/block/report panel.",
+      "path": "Samples~/Quickstart"
+    }
+  ]
+}

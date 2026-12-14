@@ -1,0 +1,11 @@
+<linker>
+  <!--
+    Handed to UnityLinker by SvVoiceLinkerProcessor (Unity 2021.3 does not read link.xml from packages).
+    Wire: Newtonsoft (de)serializes these DTOs by reflection.
+    Native: blittable structs whose layout must match svvoice.h even if a field looks unused.
+  -->
+  <assembly fullname="SplatterVault.Voice">
+    <namespace fullname="SplatterVault.Voice.Wire" preserve="all"/>
+    <namespace fullname="SplatterVault.Voice.Native" preserve="all"/>
+  </assembly>
+</linker>
